@@ -158,3 +158,13 @@
 .medicaladlab-blog.blog-preview .blog-content img[data-size=full]{width:100%}
 .medicaladlab-blog.blog-preview .blog-content img:not([data-size]){width:auto;max-height:560px}
 .medicaladlab-blog.blog-preview :is(.blog-cta a,a.blog-toc-cta)[aria-disabled]{opacity:.5;cursor:not-allowed}
+/* 사진 정렬(CMS 사진 편집 '정렬')과 사진 설명 줄: 고르지 않으면 가운데, 설명 줄은 바로 위 사진과 같은 쪽에 작게 붙습니다. 문단·소제목 정렬은 data-align. */
+.medicaladlab-blog .blog-content img[data-align=left]{margin-left:0;margin-right:auto}
+.medicaladlab-blog .blog-content img[data-align=right]{margin-left:auto;margin-right:0}
+.medicaladlab-blog .blog-content p[data-role=caption]{margin:0 0 28px;font-size:13px;line-height:1.6;color:var(--bb-muted);text-align:center}
+.medicaladlab-blog .blog-content img[data-align=left]+p[data-role=caption]{text-align:left}
+.medicaladlab-blog .blog-content img[data-align=right]+p[data-role=caption]{text-align:right}
+.medicaladlab-blog .blog-content :is(p,h2,h3)[data-align=center]{text-align:center}
+.medicaladlab-blog .blog-content :is(p,h2,h3)[data-align=right]{text-align:right}
+.medicaladlab-blog .blog-content h2[data-align=center]::before{margin-left:auto;margin-right:auto}
+.medicaladlab-blog .blog-content h2[data-align=right]::before{margin-left:auto}

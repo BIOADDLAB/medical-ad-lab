@@ -75,7 +75,7 @@ export function prepareHtml(content: string) {
   let html = sanitize(content, {
     allowedTags: ["p", "h2", "h3", "strong", "em", "u", "s", "a", "ul", "ol", "li", "blockquote", "div", "span", "mark", "br", "hr", "img", "table", "thead", "tbody", "tr", "th", "td", "code", "pre"],
     // mark[data-tone]: 핵심·정보·주의 표시, p[data-role=summary]: 소제목 아래 요약 줄
-    allowedAttributes: { "*": ["id"], span: ["style"], a: ["href", "target", "rel"], img: ["src", "alt", "width", "height", { name: "data-size", values: ["s", "m", "l", "full"] }], th: ["scope", "colspan", "rowspan"], td: ["colspan", "rowspan"], div: ["data-callout"], mark: [{ name: "data-tone", values: ["key", "info", "caution"] }], p: [{ name: "data-role", values: ["summary"] }] },
+    allowedAttributes: { "*": ["id"], span: ["style"], a: ["href", "target", "rel"], img: ["src", "alt", "width", "height", { name: "data-size", values: ["s", "m", "l", "full"] }, { name: "data-align", values: ["left", "right"] }], th: ["scope", "colspan", "rowspan"], td: ["colspan", "rowspan"], div: ["data-callout"], mark: [{ name: "data-tone", values: ["key", "info", "caution"] }], p: [{ name: "data-role", values: ["summary", "caption"] }, { name: "data-align", values: ["center", "right"] }], h2: [{ name: "data-align", values: ["center", "right"] }], h3: [{ name: "data-align", values: ["center", "right"] }] },
     allowedClasses: { div: ["cms-callout"] },
     allowedStyles: { span: { color: [/^#[0-9a-f]{3,8}$/i, /^rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\)$/], "font-size": [/^(?:1\d|2\d|3[0-2])px$/] } },
     allowedSchemes: ["https", "http", "mailto", "tel"],
@@ -157,10 +157,10 @@ export async function ArticleBody({ html }: { html: string }) {
       {parse(html, {
         replace(node) {
           if (!(node instanceof Element) || node.name !== "img") return;
-          const { src = "", alt = "", "data-size": choice } = node.attribs, size = dims.get(src) ?? null, { style, sizes } = fit(choice, size);
+          const { src = "", alt = "", "data-size": choice, "data-align": align } = node.attribs, size = dims.get(src) ?? null, { style, sizes } = fit(choice, size);
           // eslint-disable-next-line @next/next/no-img-element
-          if (!size) return <img src={src} alt={alt.trim()} style={style} loading="lazy" decoding="async" />;
-          return <Image src={src} alt={alt.trim()} width={size.width} height={size.height} sizes={sizes} style={style} loading="lazy" decoding="async" />;
+          if (!size) return <img src={src} alt={alt.trim()} style={style} data-align={align} loading="lazy" decoding="async" />;
+          return <Image src={src} alt={alt.trim()} width={size.width} height={size.height} sizes={sizes} style={style} data-align={align} loading="lazy" decoding="async" />;
         },
       })}
     </div>
